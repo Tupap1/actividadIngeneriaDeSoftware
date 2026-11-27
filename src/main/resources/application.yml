@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: lavadero-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lavadero}
+    username: ${DB_USER:lavadero}
+    password: ${DB_PASSWORD:lavadero}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8080
