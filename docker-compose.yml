@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lavadero
+      POSTGRES_USER: lavadero
+      POSTGRES_PASSWORD: lavadero
+    ports:
+      - "5432:5432"
+    volumes:
+      - lavadero-datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lavadero -d lavadero"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/lavadero
+      DB_USER: lavadero
+      DB_PASSWORD: lavadero
+    ports:
+      - "8080:8080"
+
+volumes:
+  lavadero-datos:
